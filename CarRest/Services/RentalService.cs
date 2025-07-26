@@ -1,4 +1,5 @@
-﻿using System;
+﻿using CarRest.Entities;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -13,13 +14,23 @@ namespace CarRest.Services
 
         public BrasilTaxService TaxService { get; set; }
 
+       
         public RentalService(double pricePerHour, double pricePerDay, BrasilTaxService taxService)
         {
             PricePerHour = pricePerHour;
             PricePerDay = pricePerDay;
             TaxService = taxService;
+            
         }
-    
+        public void ProcessInvoice(CarRental carRental)
+        {
+            TimeSpan duration = carRental.Finish.Subtract(carRental.Finish);
+            if(Math.Ceiling(duration.TotalHours) < 24.00)
+            {
+
+            }
+
+        }
     
     }
 }
