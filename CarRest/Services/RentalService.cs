@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace CarRest.Services
 {
-    internal class ReatalService
+    internal class RentalService
     {
 
 
