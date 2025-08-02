@@ -7,14 +7,14 @@ namespace CarRest.Services
         public double PricePerHour { get; set; }
         public double PricePerDay { get; set; }
 
-        public BrazilTaxService TaxService { get; set; }
+        private ITaxService _taxService;
 
        
         public RentalService(double pricePerHour, double pricePerDay, BrazilTaxService taxService)
         {
             PricePerHour = pricePerHour;
             PricePerDay = pricePerDay;
-            TaxService = taxService;
+            _taxService = taxService;
             
         }
         public void ProcessInvoice(CarRental carRental)
@@ -30,7 +30,7 @@ namespace CarRest.Services
                 basicPayment = Math.Ceiling(duration.TotalDays) * PricePerDay;
             }
 
-            carRental.Invoice = new Invoice(basicPayment, TaxService.Tax(basicPayment));
+            carRental.Invoice = new Invoice(basicPayment, _taxService.Tax(basicPayment));
 
         }
     
