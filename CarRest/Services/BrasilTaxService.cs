@@ -8,11 +8,7 @@ namespace CarRest.Services
 {
     internal class BrasilTaxService
     {
-        public double PricePerHour { get; set; }
-        public double PricePerDay { get; set; }
-
-
-
+       
 
 
     }
