@@ -10,7 +10,7 @@ namespace CarRest.Services
         private ITaxService _taxService;
 
        
-        public RentalService(double pricePerHour, double pricePerDay, BrazilTaxService taxService)
+        public RentalService(double pricePerHour, double pricePerDay, ITaxService taxService)
         {
             PricePerHour = pricePerHour;
             PricePerDay = pricePerDay;

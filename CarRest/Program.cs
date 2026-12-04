@@ -1,7 +1,6 @@
 ﻿using CarRest.Entities;
 using CarRest.Services;
 using System.Globalization;
-using System.Net.Http.Headers;
 
 namespace CarRest
 {
@@ -17,9 +16,9 @@ namespace CarRest
             Console.Write("Return (dd/mm/yyyy hh:mm): ");
             DateTime finish = DateTime.ParseExact(Console.ReadLine(), "dd/MM/yyyy HH:mm",CultureInfo.InvariantCulture);
             Console.Write("Enter price per hour: ");
-            double pricePerHour = double.Parse(Console.ReadLine());
+            double pricePerHour = double.Parse(Console.ReadLine(), CultureInfo.InvariantCulture);
             Console.Write("Enter price per day: ");
-            double pricePerDay = double.Parse(Console.ReadLine());
+            double pricePerDay = double.Parse(Console.ReadLine(), CultureInfo.InvariantCulture);
 
 
             Vehicle vehicle = new Vehicle(model);
